@@ -16,6 +16,4 @@ The agenda includes:
 - Ordinance 2024-01 - Authorizing study and imposing Moratorium on Operation of Cannabis Business within the City of Manchester
 - November meeting
 
-The notice posted at the Fire Hall can be viewed [here](/pdf/Special_Council_Meeting_Oct_2024.pdf).
-
-{{< embed-pdf url="/pdf/Special_Council_Meeting_Oct_2024.pdf" hidePaginator="true" >}}
+[Read the October 2024 meeting notice (PDF)](/pdf/Special_Council_Meeting_Oct_2024.pdf).

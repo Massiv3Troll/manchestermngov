@@ -11,17 +11,16 @@ The site is generated as static files and deployed through a content delivery ne
 
 - Responsive city website built with Hugo
 - News, legislation, utilities, and contact sections
-- Printable public documents and embedded PDF content
-- Image carousel and reusable page components
+- Direct links to printable public documents
+- Reusable Civic theme with a configurable homepage
 - Static deployment with no application server required
 - Google Analytics support
 
 ## Technology
 
 - **Static site generator:** [Hugo](https://gohugo.io/)
-- **Primary theme:** [Universal](./themes/universal)
-- **PDF shortcode theme:** [Hugo Embed PDF Shortcode](./themes/hugo-embed-pdf-shortcode)
-- **Content format:** Markdown and Hugo shortcodes
+- **Theme:** [Civic](./themes/civic)
+- **Content format:** Markdown
 - **Templates:** Go HTML templates
 - **Analytics:** Google Analytics
 
@@ -31,10 +30,8 @@ The site is generated as static files and deployed through a content delivery ne
 .
 ├── archetypes/       # Templates for new Hugo content
 ├── content/          # Site pages and news articles
-├── data/             # Data-driven site content
-├── layouts/          # Project-specific templates and shortcodes
 ├── static/           # Images, PDFs, CSS, JavaScript, and other assets
-├── themes/           # Installed Hugo themes
+├── themes/civic/     # Reusable site theme and news archetype
 ├── public/           # Generated static website
 ├── hugo.toml         # Hugo configuration
 └── README.md
@@ -45,6 +42,14 @@ The site is generated as static files and deployed through a content delivery ne
 ### Prerequisites
 
 Install [Hugo](https://gohugo.io/installation/) and ensure the `hugo` command is available in your terminal.
+
+After cloning the site, initialize its theme submodule from the project directory:
+
+```shell
+git submodule update --init --recursive
+```
+
+Alternatively, clone with `git clone --recurse-submodules <repository-url>`.
 
 ### Start the development server
 
@@ -79,21 +84,39 @@ hugo --environment production
 ## Content Guidelines
 
 - Add pages and articles under `content/` using Markdown.
-- Store site-wide structured data in `data/`.
 - Place permanent assets such as PDFs and images in `static/`.
-- Use project-level templates in `layouts/` for custom markup or shortcodes.
-- Keep theme files in `themes/` unchanged unless theme customizations are intentional.
+- Configure the homepage, navigation, and contact details in `hugo.toml`.
+
+### Post a news update
+
+From the project directory, create a draft (replace the year and name with your own):
+
+```shell
+hugo new content/news/2026/council-meeting.md
+```
+
+Open the new file and edit the title, date, and text below the `+++` lines. The date is the publication date; include the meeting or event date in the text. For a notice, change `categories = ["news"]` to `categories = ["notice"]` if appropriate. New updates start as drafts, so they will not appear on the published site.
+
+To attach a PDF, put it in `static/pdf/` and add a Markdown link to the update, for example:
+
+```markdown
+[Read the meeting notice](/pdf/meeting-notice.pdf)
+```
+
+PDF links open in the visitor's browser or PDF app; no shortcode or embedded viewer is required. Include important information in the update itself as well, so it remains readable without opening the PDF.
+
+Preview drafts with `hugo server --buildDrafts`. When the update is ready, change `draft = true` to `draft = false`, build the site, and deploy as described below. Published updates appear automatically on the homepage and News page, newest first. Existing posts and their URLs do not need to be changed.
 
 ## Deployment
 
-The `public/` directory contains the generated website. Deploy it to the configured static hosting or CDN provider as an ordinary static site.
+Deploy the generated website to the configured static hosting or CDN provider as an ordinary static site. Hugo does not remove obsolete files from an existing output directory, so use a new empty destination when publishing this theme migration; an old `public/` directory may still contain assets from the previous themes.
 
 Before deployment:
 
 1. Verify the production URL in `hugo.toml`.
-2. Run `hugo --environment production`.
-3. Review the generated output in `public/`.
-4. Publish the contents of `public/` through the hosting provider.
+2. Run `hugo --environment production --destination dist` with `dist/` as a new empty directory, or choose another new empty destination.
+3. Review the generated output in that directory.
+4. Publish the contents of that directory through the hosting provider, removing obsolete files from the hosted site as appropriate.
 
 ## Configuration
 
@@ -102,10 +125,13 @@ Primary site settings are maintained in `hugo.toml`, including:
 - Base URL and site title
 - Navigation menu
 - Contact information
-- SEO defaults
-- Theme settings
+- Description and theme settings
 - Analytics configuration
-- Footer and widget options
+- Footer contact details
+
+See the [Civic theme documentation](themes/civic/README.md) for reuse and configuration on another site.
+
+The theme supports light and dark appearance, accent colors, optional social links and a bill-payment link. Add only URLs verified by the city. Contact-page photographs are configured in the `gallery` front matter; add image files to `static/img/` and follow the theme documentation to add more entries. Utility logos are hosted by their providers and may need updating if those providers move their image assets.
 
 ## Contributing
 

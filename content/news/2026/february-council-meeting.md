@@ -11,6 +11,4 @@ categories = ["notice"]
 
 The City of Manchesters February council meeting will be held Tuesday, February 17, 2026 at 7:00 PM at the Fire Hall.
 
-The notice posted at the Fire Hall can be viewed [here](/pdf/Council_Meeting_Feb_2026.pdf).
-
-{{< embed-pdf url="/pdf/Council_Meeting_Feb_2026.pdf" hidePaginator="true" >}}
+[Read the February 2026 meeting notice (PDF)](/pdf/Council_Meeting_Feb_2026.pdf).

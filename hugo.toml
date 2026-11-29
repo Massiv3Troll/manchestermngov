@@ -1,43 +1,43 @@
 baseURL = "https://manchestermn.gov/"
 languageCode = "en-us"
 title = "City of Manchester MN"
-theme = ["hugo-embed-pdf-shortcode", "universal"]
+theme = "civic"
 googleAnalytics = "G-XP04JJLY0V"
-enableInlineShortcodes = true
 
 [params]
-    enableRobotsTXT = true
-    disabled_logo = true
-    logo_text = "City of Manchester MN"
-    contact_url = "/contact"
-    address =   """ <p class="text-uppercase"><strong>City of Manchester</strong>
-                    <br>144 McKinley Street
-                    <br>Manchester, MN 56007
-                    <br>
-                    <br><a href="mailto:cityofmanchester1@outlook.com">Email US</a>
-                    <br>
-                    </p>
-                """
-    enableGoogleMaps = false
-    googleMapsApiKey = ""
-    latitude = "43.7241891"
-    longitude = "-93.4526438"
-    copyright = "Copyright 2025 City of Manchester MN"
-    date_format = "2006-01-02"
-    defaultKeywords = ["manchester", "minnesota", "mn", "city", "56007"]
-    defaultDescription = "City of Manchester MN"
+    description = "The official website of the City of Manchester, Minnesota."
+    favicon = "img/favicon.ico"
+    address_lines = ["144 McKinley Street", "Manchester, MN 56007"]
+    email = "cityofmanchester1@outlook.com"
+    hero_eyebrow = "Freeborn County, Minnesota"
+    hero_title = "City of Manchester"
+    hero_description = "Welcome to Manchester, Minnesota."
+    hero_image = "img/photogrid.jpg"
+    news_eyebrow = "Around Manchester"
 
-[params.widgets]
-    search = false
-    categories = true
-    tags = true
+[params.hero_link]
+    label = "Contact the city"
+    url = "/contact/"
 
-[params.recent_posts]
-    enable = true
-    title = "Recent News"
+[[params.services]]
+    title = "News & notices"
+    description = "City updates and meeting notices"
+    url = "/news/"
 
-[params.footer.recent_posts]
-    enable = false
+[[params.services]]
+    title = "Utilities"
+    description = "Local utility and service providers"
+    url = "/utilities/"
+
+[[params.services]]
+    title = "Legislation"
+    description = "City ordinances and documents"
+    url = "/legislation/"
+
+[[params.services]]
+    title = "Contact"
+    description = "Get in touch with the city"
+    url = "/contact/"
 
 [[menu.main]]
     identifier = "news"
@@ -46,7 +46,7 @@ enableInlineShortcodes = true
     weight     = 4
 
 [[menu.main]]
-    name       = "legislation"
+    name       = "Legislation"
     identifier = "Legislation"
     url        = "/legislation/"
     weight     = 5

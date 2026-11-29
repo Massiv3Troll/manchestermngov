@@ -2,10 +2,13 @@
 title = "Contact"
 date = 2024-07-30
 id = "contact"
+
+[[gallery]]
+image = "img/photogrid.jpg"
+alt = "Historical photographs of Manchester, including its depot and residents"
+caption = "Manchester through the years"
 +++
 ## City Officials
-
-{{< columns >}}
 
 ### Mayor
 
@@ -15,8 +18,6 @@ id = "contact"
 ### Clerk
 
 - **Angela Hannegrefs**
-
-{{< column >}}
 
 ### Treasurer
 
@@ -28,8 +29,6 @@ id = "contact"
 - **Dale Shawback**
 - **Vaughn Ravlin**
 - **Pat Nolan**
-
-{{< endcolumns >}}
 
 ## Manchester City Council  Meetings
 

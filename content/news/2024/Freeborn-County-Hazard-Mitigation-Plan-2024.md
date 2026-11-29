@@ -11,6 +11,4 @@ categories = ["news"]
 
 Public Input Wanted as Freeborn County Updates Hazard Mitigation Plan
 
-You can view the news release [here](/pdf/Freeborn_County_Hazard_Mitigation_Plan_2024.pdf).
-
-{{< embed-pdf url="/pdf/Freeborn_County_Hazard_Mitigation_Plan_2024.pdf" hidePaginator="true" >}}
+[Read the hazard mitigation plan news release (PDF)](/pdf/Freeborn_County_Hazard_Mitigation_Plan_2024.pdf).

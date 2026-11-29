@@ -14,6 +14,8 @@ keywords = ["manchester", "minnesota", "mn", "city", "56007", "utilites", "provi
 
 ### Electric
 
+[![Xcel Energy website logo](https://cdn.brandfetch.io/id8ktHatip/theme/dark/logo.svg?c=1bxid64Mup7aczewSAYMX&t=1677487841870)](https://mn.my.xcelenergy.com/)
+
 - **Xcel Energy**
   - Website: [mn.my.xcelenergy.com](https://mn.my.xcelenergy.com/)
   - Phone: [800.895.7999](tel:18008957999)
@@ -22,11 +24,16 @@ keywords = ["manchester", "minnesota", "mn", "city", "56007", "utilites", "provi
 
 - **Check Providers for your Address**
   - FCC Website: [broadbandmap.fcc.gov](https://broadbandmap.fcc.gov/home)
+
+[![Manchester Hartland Telephone Company website logo](https://img1.wsimg.com/isteam/ip/53235883-8d20-475b-818c-c0b65a78cc26/Logo%20New%20black%20red%202%202022.jpg/:/rs=w:401,h:104,cg:true,m/cr=w:401,h:104/qt=q:100/ll)](https://mhtele.com)
+
 - **Manchester Hartland Telephone Company**
   - Website: [mhtele.com](https://mhtele.com)
   - Phone: [507.826.3212](tel:5078263212)
 
 ### Telephone - Television
+
+[![Manchester Hartland Telephone Company website logo](https://img1.wsimg.com/isteam/ip/53235883-8d20-475b-818c-c0b65a78cc26/Logo%20New%20black%20red%202%202022.jpg/:/rs=w:401,h:104,cg:true,m/cr=w:401,h:104/qt=q:100/ll)](https://mhtele.com)
 
 - **Manchester Hartland Telephone Company**
   - Website: [mhtele.com](https://mhtele.com)
@@ -37,6 +44,9 @@ keywords = ["manchester", "minnesota", "mn", "city", "56007", "utilites", "provi
 - **Thompson Sanitation**
   - Website: [thompsonsanitation.com](https://thompsonsanitation.com/)
   - Phone: [507.256.4370](tel:5072564370)
+
+[![Waste Management website logo](https://www.wm.com/content/_next/static/media/wm_logo.0ccral-2fwv2g.svg)](https://www.wm.com)
+
 - **Waste Management**
   - Website: [www.wm.com](https://www.wm.com)
   - Phone: [888.960.0008](tel:18889600008)
