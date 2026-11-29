@@ -161,6 +161,8 @@ Pushing the repository does not by itself guarantee the live website is updated.
 
 Deploy the generated website to the configured static hosting or CDN provider as an ordinary static site. Hugo does not remove obsolete files from an existing output directory, so use a new empty destination when publishing this theme migration; an old `public/` directory may still contain assets from the previous themes.
 
+The live site uses Cloudflare Pages. In the Pages project, set the build environment variable `HUGO_VERSION` to `0.170.1` under **Settings > Variables and Secrets** for production and preview. Cloudflare's default Hugo version may be older than the Civic theme requires. Variable changes take effect on the next deployment; redeploy after changing them.
+
 Before deployment:
 
 1. Verify the production URL in `hugo.toml`.
