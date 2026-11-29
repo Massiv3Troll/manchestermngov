@@ -19,7 +19,7 @@ The site is generated as static files and deployed through a content delivery ne
 ## Technology
 
 - **Static site generator:** [Hugo](https://gohugo.io/)
-- **Theme:** [Civic](./themes/civic)
+- **Theme:** [Civic v2.0.0](./themes/civic) (Git submodule)
 - **Content format:** Markdown
 - **Templates:** Go HTML templates
 - **Analytics:** Google Analytics
@@ -28,10 +28,9 @@ The site is generated as static files and deployed through a content delivery ne
 
 ```text
 .
-├── archetypes/       # Templates for new Hugo content
-├── content/          # Site pages and news articles
+├── content/          # Site pages and news articles, grouped by year
 ├── static/           # Images, PDFs, CSS, JavaScript, and other assets
-├── themes/civic/     # Reusable site theme and news archetype
+├── themes/civic/     # Reusable theme (Git submodule)
 ├── public/           # Generated static website
 ├── hugo.toml         # Hugo configuration
 └── README.md
@@ -41,7 +40,7 @@ The site is generated as static files and deployed through a content delivery ne
 
 ### Prerequisites
 
-Install [Hugo](https://gohugo.io/installation/) and ensure the `hugo` command is available in your terminal.
+Install [Hugo](https://gohugo.io/installation/) 0.170.1 or later and ensure the `hugo` command is available in your terminal. Check the installed version with `hugo version`.
 
 After cloning the site, initialize its theme submodule from the project directory:
 
@@ -87,25 +86,76 @@ hugo --environment production
 - Place permanent assets such as PDFs and images in `static/`.
 - Configure the homepage, navigation, and contact details in `hugo.toml`.
 
-### Post a news update
+### Create a news update
 
-From the project directory, create a draft (replace the year and name with your own):
+Run these commands from the site directory. Replace the year and name with the appropriate year and a unique, lowercase, hyphenated name:
 
 ```shell
-hugo new content/news/2026/council-meeting.md
+cd ~/Projects/manchestermngov
+git submodule update --init --recursive
+hugo new content news/2027/march-council-meeting/index.md
 ```
 
-Open the new file and edit the title, date, and text below the `+++` lines. The date is the publication date; include the meeting or event date in the text. For a notice, change `categories = ["news"]` to `categories = ["notice"]` if appropriate. New updates start as drafts, so they will not appear on the published site.
+This creates `content/news/2027/march-council-meeting/index.md` as a draft. The containing folder is a Hugo *page bundle*: keep files specific to this update, such as a meeting notice, in the same folder. The resulting page URL is `/news/2027/march-council-meeting/`; choose the folder name carefully because changing it later changes the URL.
 
-To attach a PDF, put it in `static/pdf/` and add a Markdown link to the update, for example:
+Civic supplies the news archetype through the pinned theme submodule. New posts start as drafts, with the title derived from the folder name.
+
+Open the new `index.md` and edit the front matter between the `+++` lines and the Markdown below it. For example:
+
+```toml
++++
+title = "March Council Meeting"
+date = 2027-02-20T09:00:00-06:00
+draft = true
+categories = ["notice"]
++++
+```
+
+Write the notice below the closing `+++`. The `date` is the publication date shown on the site and used for sorting; put the meeting's actual date, time and location in the body. Use `categories = ["news"]` for a news update or `["notice"]` for a notice. A future publication date is not included in a normal build until that time.
+
+#### Attach a PDF
+
+Place the PDF in the post's folder next to `index.md`, using a simple filename such as `notice.pdf`. Link to it in the body with:
 
 ```markdown
-[Read the meeting notice](/pdf/meeting-notice.pdf)
+[Read the meeting notice (PDF)](notice.pdf)
 ```
 
-PDF links open in the visitor's browser or PDF app; no shortcode or embedded viewer is required. Include important information in the update itself as well, so it remains readable without opening the PDF.
+Hugo publishes the PDF with the page; no PDF shortcode is needed. Write essential information in the HTML post as well, and review the PDF for accessibility. Shared documents can instead go in `static/pdf/` and be linked as `/pdf/filename.pdf`, as older posts already do.
 
-Preview drafts with `hugo server --buildDrafts`. When the update is ready, change `draft = true` to `draft = false`, build the site, and deploy as described below. Published updates appear automatically on the homepage and News page, newest first. Existing posts and their URLs do not need to be changed.
+#### Preview and publish
+
+```shell
+hugo server --buildDrafts --buildFuture
+```
+
+Open the local URL printed by Hugo, check the homepage, News page, post, and any PDF links, then stop the server with `Ctrl+C`. `--buildFuture` shows scheduled future posts in the preview; omit it when you only need current drafts.
+
+When ready, set `draft = false` and ensure the publication date is correct. To check the production build without overwriting `public/`, use a **new empty** output directory:
+
+```shell
+hugo --environment production --destination /tmp/manchester-news-review
+```
+
+Choose a different empty destination if that directory already exists. Confirm the post appears on the homepage (which shows the four newest updates), the News page, and at its own URL. A future-dated post will not appear in this normal build until its publication date. A static site must be rebuilt and redeployed after that time; Hugo does not publish scheduled posts automatically.
+
+Review and commit the new post and its bundled files:
+
+```shell
+git status --short
+git add content/news/2027/march-council-meeting
+git commit -m "Add March council meeting notice"
+git push origin master
+```
+
+Pushing the repository does not by itself guarantee the live website is updated. Follow the deployment steps below or verify that the configured hosting provider has completed its build and deployment.
+
+### Manage existing updates
+
+- List drafts with `hugo list drafts`; use `hugo list all` to inspect all content and publication dates. Run these commands from the site directory.
+- Edit a published post's Markdown and its bundled files in place, preview and rebuild, then commit and deploy the changes. Avoid changing its folder name or existing `url` front matter; external links may depend on it.
+- Existing posts under `content/news/2024/` and `content/news/2026/` are standalone Markdown files with explicit URLs. Continue editing them in place, including their links to shared PDFs in `static/pdf/`; no migration is required.
+- To remove a post from future builds, set `draft = true` or remove its source, then rebuild and deploy. Remove the old generated page and attachments from the hosting destination as appropriate; Hugo does not automatically delete files from an existing output directory. Consider recordkeeping, accessibility, and existing links before removing public notices.
 
 ## Deployment
 

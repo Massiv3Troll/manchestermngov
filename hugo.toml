@@ -1,5 +1,5 @@
 baseURL = "https://manchestermn.gov/"
-languageCode = "en-us"
+locale = "en-us"
 title = "City of Manchester MN"
 theme = "civic"
 googleAnalytics = "G-XP04JJLY0V"
