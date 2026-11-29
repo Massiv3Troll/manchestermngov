@@ -2,6 +2,7 @@ baseURL = "https://manchestermn.gov/"
 locale = "en-us"
 title = "City of Manchester MN"
 theme = "civic"
+timeZone = "America/Chicago"
 googleAnalytics = "G-XP04JJLY0V"
 
 [params]

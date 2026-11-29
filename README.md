@@ -19,7 +19,7 @@ The site is generated as static files and deployed through a content delivery ne
 ## Technology
 
 - **Static site generator:** [Hugo](https://gohugo.io/)
-- **Theme:** [Civic](./themes/civic) (Git submodule pinned to v2.1.0)
+- **Theme:** [Civic](./themes/civic) (Git submodule pinned to v3.0.0)
 - **Content format:** Markdown
 - **Templates:** Go HTML templates
 - **Analytics:** Google Analytics
