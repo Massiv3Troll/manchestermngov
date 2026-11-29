@@ -19,7 +19,7 @@ The site is generated as static files and deployed through a content delivery ne
 ## Technology
 
 - **Static site generator:** [Hugo](https://gohugo.io/)
-- **Theme:** [Civic](./themes/civic) (Git submodule pinned to v3.0.0)
+- **Theme:** [Civic](./themes/civic) (Git submodule pinned to v3.1.0)
 - **Content format:** Markdown
 - **Templates:** Go HTML templates
 - **Analytics:** Google Analytics
@@ -99,7 +99,7 @@ hugo new content news/2027/march-council-meeting/index.md
 
 This creates `content/news/2027/march-council-meeting/index.md` as a draft. The containing folder is a Hugo *page bundle*: keep files specific to this update, such as a meeting notice, in the same folder. The resulting page URL is `/news/2027/march-council-meeting/`; choose the folder name carefully because changing it later changes the URL.
 
-Civic supplies the news archetype through the pinned theme submodule. New posts start as drafts, with the title derived from the folder name.
+Civic supplies the news archetype through the pinned theme submodule. New posts start as drafts, with the title derived from the folder name; add categories or tags in front matter when needed.
 
 Open the new `index.md` and edit the front matter between the `+++` lines and the Markdown below it. For example:
 
