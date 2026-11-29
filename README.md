@@ -19,7 +19,7 @@ The site is generated as static files and deployed through a content delivery ne
 ## Technology
 
 - **Static site generator:** [Hugo](https://gohugo.io/)
-- **Theme:** [Civic](./themes/civic) (Git submodule pinned to commit `55dabbe`, after v2.0.0)
+- **Theme:** [Civic](./themes/civic) (Git submodule pinned to v2.1.0)
 - **Content format:** Markdown
 - **Templates:** Go HTML templates
 - **Analytics:** Google Analytics
@@ -85,6 +85,7 @@ hugo --environment production
 - Add pages and articles under `content/` using Markdown.
 - Place permanent assets such as PDFs and images in `static/`.
 - Configure the homepage, navigation, and contact details in `hugo.toml`.
+- The optional Civic meetings section is not used on this site; meeting notices remain in News.
 
 ### Create a news update
 
