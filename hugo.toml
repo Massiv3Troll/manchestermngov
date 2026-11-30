@@ -6,7 +6,7 @@ timeZone = "America/Chicago"
 googleAnalytics = "G-XP04JJLY0V"
 
 [params]
-    palette = ""
+    palette = "ember"
     description = "The official website of the City of Manchester, Minnesota."
     favicon = "img/favicon.ico"
     address_lines = ["144 McKinley Street", "Manchester, MN 56007"]
