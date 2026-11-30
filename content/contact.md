@@ -4,7 +4,7 @@ date = 2024-07-30
 id = "contact"
 
 [[gallery]]
-image = "img/photogrid.jpg"
+image = "img/photogrid.webp"
 alt = "Historical photographs of Manchester, including its depot and residents"
 caption = "Manchester through the years"
 +++

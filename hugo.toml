@@ -6,6 +6,7 @@ timeZone = "America/Chicago"
 googleAnalytics = "G-XP04JJLY0V"
 
 [params]
+    palette = ""
     description = "The official website of the City of Manchester, Minnesota."
     favicon = "img/favicon.ico"
     address_lines = ["144 McKinley Street", "Manchester, MN 56007"]
@@ -13,7 +14,7 @@ googleAnalytics = "G-XP04JJLY0V"
     hero_eyebrow = "Freeborn County, Minnesota"
     hero_title = "City of Manchester"
     hero_description = "Welcome to Manchester, Minnesota."
-    hero_image = "img/photogrid.jpg"
+    hero_image = "img/photogrid.webp"
     news_eyebrow = "Around Manchester"
 
 [params.hero_link]
